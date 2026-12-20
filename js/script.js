@@ -85,6 +85,16 @@ const displayAllIssues = (issues) => {
     })
 };
 
+const setActiveClass = (tag) => {
+    const allTabs = document.querySelectorAll('.tab-btn');
+    allTabs.forEach(tab => {
+        tab.classList.remove('active')
+    })
+
+    const tab = document.getElementById(tag);
+    tab.classList.add('active')
+}
+
 const loadSpecificIssues = async (tag) => {
     const url = 'https://phi-lab-server.vercel.app/api/v1/lab/issues';
 
@@ -94,6 +104,7 @@ const loadSpecificIssues = async (tag) => {
     const issues = data.data;
     const openIssues = issues.filter(issue => issue.status === tag);
 
+    setActiveClass(tag)
     if (tag === 'all') {
         displayAllIssues(issues);
     } else {
