@@ -68,16 +68,16 @@
         <!-- Tabs -->
         <div class="bg-white rounded-md shadow-sm p-3 flex items-center gap-3 mb-5">
 
-            <button class="btn btn-xs bg-white text-gray-600 border-[#3E4E4E7] rounded-sm px-5">
+            <button onclick="loadSpecificIssues('all')" class="btn btn-xs bg-white text-gray-600 border-[#3E4E4E7] rounded-sm px-5">
                 All
             </button>
 
-            <button onclick="loadOpenIssues('open')"
+            <button onclick="loadSpecificIssues('open')"
                 class="btn btn-xs bg-white text-gray-600 border-[#3E4E4E7] rounded-sm px-5">
                 Open
             </button>
 
-            <button class="btn btn-xs bg-white text-gray-600 border-[#3E4E4E7] rounded-sm px-5">
+            <button onclick="loadSpecificIssues('closed')" class="btn btn-xs bg-white text-gray-600 border-[#3E4E4E7] rounded-sm px-5">
                 Closed
             </button>
 
