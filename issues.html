@@ -53,10 +53,10 @@
                 <label
                     class="input input-bordered input-xs w-32 md:w-48 flex items-center gap-2 rounded-md border-gray-200 bg-white">
                     <i class="fa-solid fa-magnifying-glass text-gray-400 text-[10px]"></i>
-                    <input type="text" placeholder="Search Issues..." class="text-[10px] w-full" />
+                    <input id="input" type="text" placeholder="Search Issues..." class="text-[10px] w-full" />
                 </label>
 
-                <button class="btn btn-xs bg-[#4f00ed] hover:bg-[#4000c9] text-white border-none rounded-md px-3">
+                <button onclick="loadMatches()" class="btn btn-xs bg-[#4f00ed] hover:bg-[#4000c9] text-white border-none rounded-md px-3">
                     <i class="fa-solid fa-plus text-[10px]"></i>
                     New Issue
                 </button>
