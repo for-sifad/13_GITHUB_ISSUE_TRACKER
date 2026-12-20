@@ -7,6 +7,7 @@ const loadAllIssues = () => {
 };
 
 const displayAllIssues = (issues) => {
+    console.log(issues.length)
     const issuesParent = document.getElementById('issues-container');
     issuesParent.innerHTML = '';
 
@@ -83,7 +84,19 @@ const displayAllIssues = (issues) => {
 
         issuesParent.appendChild(article);
     })
-}
+};
+
+const loadOpenIssues = async (tag) => {
+    const url = 'https://phi-lab-server.vercel.app/api/v1/lab/issues';
+
+    const res = await fetch(url)
+    const data = await res.json();
+
+    const issues = data.data;
+    const openIssues =  issues.filter(issue => issue.status === tag);
+   
+    displayAllIssues(openIssues)
+};
 
 loadAllIssues();
 
