@@ -1,4 +1,6 @@
 const loadAllIssues = () => {
+    loadSpinner(true);
+
     const url = 'https://phi-lab-server.vercel.app/api/v1/lab/issues';
 
     fetch(url)
@@ -16,7 +18,7 @@ const displayAllIssues = (issues) => {
         const article = document.createElement('article');
 
         article.innerHTML = `
-  <article class="bg-white border border-gray-200 border-t-2 border-t-emerald-500 rounded-md p-3 shadow-sm">
+  <div class="articles bg-white border border-gray-200 border-t-2 border-t-emerald-500 rounded-md p-3 shadow-sm">
 
                 <!-- Card Header -->
                 <div class="flex items-center justify-between mb-3">
@@ -80,11 +82,30 @@ const displayAllIssues = (issues) => {
 
                 </div>
 
-            </article>
+            </div>
         `;
 
         issuesParent.appendChild(article);
     })
+
+    loadSpinner(false);
+};
+
+const loadSpinner = (status) => {
+    const articles = document.querySelectorAll('.articles');
+    const spinner = document.getElementById('spinner');
+
+    if (status) {
+        articles.forEach(article => {
+            article.classList.add('hidden');
+        });
+        spinner.classList.remove('hidden');
+    } else {
+        articles.forEach(article => {
+            article.classList.remove('hidden');
+        });
+        spinner.classList.add('hidden');
+    }
 };
 
 const setActiveClass = (tag) => {
@@ -103,6 +124,8 @@ const setTotaIssues = (total) => {
 };
 
 const loadSpecificIssues = async (tag) => {
+    loadSpinner(true);
+
     const url = 'https://phi-lab-server.vercel.app/api/v1/lab/issues';
 
     const res = await fetch(url)
