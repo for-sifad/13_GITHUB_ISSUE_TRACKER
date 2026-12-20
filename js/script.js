@@ -1,23 +1,90 @@
-document.getElementById('sign-in-btn')
-    .addEventListener('click', () => {
-        const usernameInput = document.getElementById('username');
-        const userName = usernameInput.value;
+const loadAllIssues = () => {
+    const url = 'https://phi-lab-server.vercel.app/api/v1/lab/issues';
 
-        const passwordInput = document.getElementById('password');
-        const password = passwordInput.value;
+    fetch(url)
+        .then((res) => res.json())
+        .then((data) => displayAllIssues(data.data))
+};
 
-        if (userName !== 'admin') {
-            return alert('username invalid!');
-        }
-        else if (password !== 'admin123') {
-            return alert('password invalid!');
-        }
-        else {
-            alert('login successful!');
-            window.location.assign('./issues.html')
-        }
+const displayAllIssues = (issues) => {
+    const issuesParent = document.getElementById('issues-container');
+    issuesParent.innerHTML = '';
+
+    issues.forEach(issue => {
+        const article = document.createElement('article');
+
+        article.innerHTML = `
+  <article class="bg-white border border-gray-200 border-t-2 border-t-emerald-500 rounded-md p-3 shadow-sm">
+
+                <!-- Card Header -->
+                <div class="flex items-center justify-between mb-3">
+
+                    <div class="flex items-center gap-1">
+                    <img class='w-4' src='./assets/Open-Status.png' />
+
+                        <span class="text-[9px] font-medium text-gray-500">
+                            ${issue.status}
+                        </span>
+                    </div>
+
+                   <span class="badge badge-xs ${issue.priority === 'high'
+                ? 'bg-red-50 text-red-500 border-red-200'
+                : issue.priority === 'medium'
+                    ? 'bg-yellow-50 text-yellow-600 border-yellow-200'
+                    : 'bg-green-50 text-gray-600 border-gray-200'
+            } text-[8px]">
+                ${issue.priority.toUpperCase()}
+                </span>
+                </div>
 
 
-    });
+                <!-- Title -->
+                <h3 class="text-[11px] font-semibold text-gray-800 leading-4 mb-1">
+                    ${issue.title}
+                </h3>
+
+
+                <!-- Description -->
+                <p class="text-[9px] text-gray-500 leading-4 mb-3">
+                    ${issue.description}
+                </p>
+
+
+                <!-- Labels -->
+                <div class="flex items-center flex-wrap gap-1 mb-3">
+
+                    <span class="badge badge-xs bg-red-50 text-red-500 border-red-200 text-[8px]">
+                        ${issue.labels[0].toUpperCase()}
+                    </span>
+
+                    ${issue.labels[1] ? `<span class="badge badge-xs bg-yellow-50 text-yellow-600 border-yellow-200 text-[8px]"> ${issue.labels[1].toUpperCase()} </span>` : ''}
+                </div>
+
+
+                <!-- Divider -->
+                <div class="border-t border-gray-100 pt-2 flex items-center justify-between">
+
+                    <div class="flex items-center gap-1">
+                        <i class="fa-regular fa-user text-[9px] text-gray-400"></i>
+
+                        <span class="text-[9px] text-gray-500">
+                            ${issue.author}
+                        </span>
+                    </div>
+
+                    <span class="text-[9px] text-gray-400">
+                        ${new Date(issue.createdAt).toLocaleDateString('en-US')}
+                    </span>
+
+                </div>
+
+            </article>
+        `;
+
+        issuesParent.appendChild(article);
+    })
+}
+
+loadAllIssues();
 
 

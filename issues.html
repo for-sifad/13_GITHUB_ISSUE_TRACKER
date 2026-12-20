@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,7 +11,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
-    <title> GitHub Issues Tracker </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+
+    <title>GitHub Issues Tracker</title>
 
     <style>
         * {
@@ -24,7 +27,176 @@
 </head>
 
 <body class="min-h-screen">
-    hello world!
+
+    <!-- Navbar -->
+    <header class="bg-white border-b border-gray-200">
+
+        <nav class="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between gap-4">
+
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <i class="fa-brands fa-github text-xl text-gray-900"></i>
+
+                <h2 class="text-sm font-semibold text-gray-800">
+                    GitHub Issues Tracker
+                </h2>
+            </div>
+
+            <!-- Search & New Issue -->
+            <div class="flex items-center gap-3">
+
+                <label class="input input-bordered input-xs w-32 md:w-48 flex items-center gap-2 rounded-md border-gray-200 bg-white">
+                    <i class="fa-solid fa-magnifying-glass text-gray-400 text-[10px]"></i>
+                    <input type="text" placeholder="Search Issues..." class="text-[10px] w-full" />
+                </label>
+
+                <button class="btn btn-xs bg-[#4f00ed] hover:bg-[#4000c9] text-white border-none rounded-md px-3">
+                    <i class="fa-solid fa-plus text-[10px]"></i>
+                    New Issue
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 py-6">
+
+        <!-- Tabs -->
+        <div class="bg-white rounded-md shadow-sm p-3 flex items-center gap-3 mb-5">
+
+           <button class="btn btn-xs bg-white text-gray-600 border-[#3E4E4E7] rounded-sm px-5">
+                All
+            </button>
+
+            <button class="btn btn-xs bg-white text-gray-600 border-[#3E4E4E7] rounded-sm px-5">
+                Open
+            </button>
+
+            <button class="btn btn-xs bg-white text-gray-600 border-[#3E4E4E7] rounded-sm px-5">
+                Closed
+            </button>
+
+        </div>
+
+        <!-- Issues Summary -->
+        <section class="bg-white rounded-md shadow-sm p-4 mb-5">
+
+            <div class="flex items-center justify-between flex-wrap gap-3">
+
+                <!-- Total Issues -->
+                <div class="flex items-center gap-2">
+
+                    <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center">
+                        <i class="fa-solid fa-layer-group text-purple-600 text-sm"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="text-sm font-bold text-gray-800">
+                            50 Issues
+                        </h3>
+
+                        <p class="text-[10px] text-gray-400">
+                            Track and manage your project issues
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Status -->
+                <div class="flex items-center gap-4">
+
+                    <div class="flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span class="text-[10px] text-gray-600">Open</span>
+                    </div>
+
+                    <div class="flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-gray-500"></span>
+                        <span class="text-[10px] text-gray-600">Closed</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Issues Cards -->
+        <section id="issues-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+
+            <article class="bg-white border border-gray-200 border-t-2 border-t-emerald-500 rounded-md p-3 shadow-sm">
+
+                <!-- Card Header -->
+                <div class="flex items-center justify-between mb-3">
+
+                    <div class="flex items-center gap-1">
+                        <i class="fa-solid fa-circle-dot text-emerald-500 text-[10px]"></i>
+
+                        <span class="text-[9px] font-medium text-gray-500">
+                            Open
+                        </span>
+                    </div>
+
+                    <span class="text-[9px] text-gray-400">
+                        #1
+                    </span>
+
+                </div>
+
+
+                <!-- Title -->
+                <h3 class="text-[11px] font-semibold text-gray-800 leading-4 mb-1">
+                    Fix Navigation Menu on Mobile Devices
+                </h3>
+
+
+                <!-- Description -->
+                <p class="text-[9px] text-gray-500 leading-4 mb-3">
+                    The navigation menu is not working properly on smaller screen sizes. Need to fix the responsive layout.
+                </p>
+
+
+                <!-- Labels -->
+                <div class="flex items-center flex-wrap gap-1 mb-3">
+
+                    <span class="badge badge-xs bg-red-50 text-red-500 border-red-200 text-[8px]">
+                        bug
+                    </span>
+
+                    <span class="badge badge-xs bg-yellow-50 text-yellow-600 border-yellow-200 text-[8px]">
+                        help wanted
+                    </span>
+
+                </div>
+
+
+                <!-- Divider -->
+                <div class="border-t border-gray-100 pt-2 flex items-center justify-between">
+
+                    <div class="flex items-center gap-1">
+                        <i class="fa-regular fa-user text-[9px] text-gray-400"></i>
+
+                        <span class="text-[9px] text-gray-500">
+                            Sifad
+                        </span>
+                    </div>
+
+                    <span class="text-[9px] text-gray-400">
+                        2 days ago
+                    </span>
+
+                </div>
+
+            </article>
+        </section>
+
+    </main>
+
 
     <script src="./js/script.js"></script>
 </body>
