@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
-    <title>Github Issue Tracker</title>
+    <title> GitHub Issues Tracker | Login </title>
 
     <style>
         * {
@@ -52,11 +52,8 @@
                     Username
                 </label>
 
-                <input
-                    type="text"
-                    placeholder="Enter Username"
-                    class="input input-bordered w-full h-10 min-h-0 text-xs rounded-md border-gray-200 focus:outline-none focus:border-purple-600"
-                />
+                <input id="username" type="text" placeholder="Enter Username"
+                    class="input input-bordered w-full h-10 min-h-0 text-xs rounded-md border-gray-200 focus:outline-none focus:border-purple-600" />
 
                 <p class="text-[11px] text-purple-700 mt-1">
                     Default: admin
@@ -69,11 +66,8 @@
                     Password
                 </label>
 
-                <input
-                    type="password"
-                    placeholder="Enter Password"
-                    class="input input-bordered w-full h-10 min-h-0 text-xs rounded-md border-gray-200 focus:outline-none focus:border-purple-600"
-                />
+                <input id="password" type="password" placeholder="Enter Password"
+                    class="input input-bordered w-full h-10 min-h-0 text-xs rounded-md border-gray-200 focus:outline-none focus:border-purple-600" />
 
                 <p class="text-[11px] text-purple-700 mt-1">
                     Default: admin123
@@ -81,7 +75,7 @@
             </div>
 
             <!-- Sign In Button -->
-            <button
+            <button id="sign-in-btn"
                 class="btn w-full h-10 min-h-0 bg-[#4f00ed] hover:bg-[#4000c9] text-white text-xs font-medium border-none rounded-md">
                 Sign In
             </button>
