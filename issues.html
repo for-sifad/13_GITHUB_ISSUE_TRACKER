@@ -142,6 +142,88 @@
         <!-- Issues Cards -->
         <section id="issues-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         </section>
+
+        <!-- Open the modal using ID.showModal() method -->
+        <!-- <button class="btn" onclick="my_modal_5.showModal()">open modal</button> -->
+
+        <dialog id="details_modal" class="modal modal-bottom sm:modal-middle">
+            <div class="modal-box">
+
+                <!-- Issue Title -->
+                <h3 class="text-lg font-bold">
+                    Fix broken image uploads
+                </h3>
+
+                <!-- Issue Info -->
+                <div class="flex items-center gap-2 py-2">
+
+                    <span class="badge badge-success badge-xs text-white">
+                        Opened
+                    </span>
+
+                    <span class="text-xs text-gray-500">
+                        Opened by Fahim Ahmed
+                    </span>
+
+                    <span class="text-xs text-gray-400">
+                        • 22/02/2026
+                    </span>
+
+                </div>
+
+                <!-- Labels -->
+                <div class="flex items-center gap-2 py-2">
+
+                    <span class="badge badge-xs bg-red-50 text-red-500 border-red-200">
+                        BUG
+                    </span>
+
+                    <span class="badge badge-xs bg-yellow-50 text-yellow-600 border-yellow-200">
+                        HELP WANTED
+                    </span>
+
+                </div>
+
+                <!-- Description -->
+                <p class="py-4 text-sm text-gray-500">
+                    The navigation menu doesn't collapse properly on mobile devices.
+                    Need to fix the responsive behavior.
+                </p>
+
+                <!-- Assignee & Priority -->
+                <div class="bg-gray-50 rounded-md p-4 grid grid-cols-2 gap-4">
+
+                    <div>
+                        <p class="text-xs text-gray-400 mb-1">
+                            Assignee:
+                        </p>
+
+                        <h4 class="text-sm font-semibold text-gray-800">
+                            Fahim Ahmed
+                        </h4>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-400 mb-1">
+                            Priority:
+                        </p>
+
+                        <span class="badge badge-error badge-xs text-white">
+                            HIGH
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="modal-action">
+                    <form method="dialog">
+                        <button class="btn">Close</button>
+                    </form>
+                </div>
+
+            </div> 
+        </dialog>
+
     </main>
 
 

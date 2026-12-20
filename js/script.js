@@ -8,6 +8,100 @@ const loadAllIssues = () => {
         .then((data) => displayAllIssues(data.data))
 };
 
+const showDetails = (id) => {
+    const url = `https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`;
+
+    fetch(url)
+        .then((res) => res.json())
+        .then((data) => {
+            const modal = document.getElementById('details_modal');
+
+            const issue = data.data;
+            modal.innerHTML = `
+                 <div class="modal-box">
+
+            <!-- Issue Title -->
+            <h3 class="text-lg font-bold">
+                ${issue.title}
+            </h3>
+
+            <!-- Issue Info -->
+            <div class="flex items-center gap-2 py-2">
+
+                <span class="badge ${issue.status === 'open' ? 'badge-success' : 'badge-neutral'} badge-xs text-white">
+                    ${issue.status === 'open' ? 'Opened' : 'Closed'}
+                </span>
+
+                <span class="text-xs text-gray-500">
+                    Opened by ${issue.author}
+                </span>
+
+                <span class="text-xs text-gray-400">
+                    • ${new Date(issue.createdAt).toLocaleDateString('en-US')}
+                </span>
+
+            </div>
+
+            <!-- Labels -->
+            <div class="flex items-center gap-2 py-2 flex-wrap">
+
+                ${issue.labels.map(label => `
+                    <span class="badge badge-xs bg-red-50 text-red-500 border-red-200">
+                        ${label.toUpperCase()}
+                    </span>
+                `).join('')}
+
+            </div>
+
+            <!-- Description -->
+            <p class="py-4 text-sm text-gray-500">
+                ${issue.description}
+            </p>
+
+            <!-- Assignee & Priority -->
+            <div class="bg-gray-50 rounded-md p-4 grid grid-cols-2 gap-4">
+
+                <div>
+                    <p class="text-xs text-gray-400 mb-1">
+                        Assignee:
+                    </p>
+
+                    <h4 class="text-sm font-semibold text-gray-800">
+                        ${issue.assignee || 'Unassigned'}
+                    </h4>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-400 mb-1">
+                        Priority:
+                    </p>
+
+                    <span class="badge badge-xs ${issue.priority === 'high'
+                    ? 'badge-error'
+                    : issue.priority === 'medium'
+                        ? 'badge-warning'
+                        : 'badge-success'
+                } text-white">
+                        ${issue.priority.toUpperCase()}
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="modal-action">
+                <form method="dialog">
+                    <button class="btn">Close</button>
+                </form>
+            </div>
+
+        </div>
+    `;
+
+            modal.showModal();
+            modal.querySelector('button').blur();
+        });
+};
+
 const displayAllIssues = (issues) => {
     setTotaIssues(issues.length);
 
@@ -18,7 +112,7 @@ const displayAllIssues = (issues) => {
         const article = document.createElement('article');
 
         article.innerHTML = `
-  <div class="articles bg-white border border-gray-200 border-t-2 border-t-emerald-500 rounded-md p-3 shadow-sm">
+  <div onclick='showDetails(${issue.id})' class="articles bg-white border border-gray-200 border-t-2 border-t-emerald-500 rounded-md p-3 shadow-sm cursor-pointer">
 
                 <!-- Card Header -->
                 <div class="flex items-center justify-between mb-3">
